@@ -182,6 +182,7 @@ def test_dedication_custom_target_and_text(app: PygameApp) -> None:
     scene = DedicationScene(app)
     scene.on_enter()
     assert scene._target_field is not None and scene._text_field is not None
+    assert scene._points_field is not None
     scene._target_field.text = "My grandmother"
     scene._text_field.text = "May she be at peace."
     scene._points_field.text = "5"

@@ -2,14 +2,17 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 from fastapi.testclient import TestClient
 
 
-def _create(client: TestClient, **fields) -> dict:
+def _create(client: TestClient, **fields: Any) -> dict[str, Any]:
     body = {"name": "A vow", "vow_type": "positive", **fields}
     resp = client.post("/vows", json=body)
     assert resp.status_code == 200, resp.text
-    return resp.json()
+    created: dict[str, Any] = resp.json()
+    return created
 
 
 def test_create_and_get(client: TestClient) -> None:

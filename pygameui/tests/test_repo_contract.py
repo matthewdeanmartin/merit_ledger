@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from collections.abc import Iterator
+from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -12,7 +14,7 @@ from merit_ledger.backend.repository.sqlite_repo import SqliteMeritRepository
 
 
 @pytest.fixture(params=["memory", "sqlite"])
-def repo(request: pytest.FixtureRequest, tmp_path) -> Iterator[MeritRepository]:
+def repo(request: pytest.FixtureRequest, tmp_path: Path) -> Iterator[MeritRepository]:
     """Yield each repository implementation in turn."""
     if request.param == "memory":
         yield InMemoryMeritRepository()
@@ -22,7 +24,7 @@ def repo(request: pytest.FixtureRequest, tmp_path) -> Iterator[MeritRepository]:
         r.close()
 
 
-def _item(pk: str, sk: str, **kw) -> MeritItem:
+def _item(pk: str, sk: str, **kw: Any) -> MeritItem:
     """Build a MeritItem with sensible defaults for tests."""
     return MeritItem(
         pk=pk,

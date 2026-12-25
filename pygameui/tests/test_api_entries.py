@@ -2,14 +2,17 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 from fastapi.testclient import TestClient
 
 
-def _make_entry(client: TestClient, **entry_fields) -> dict:
+def _make_entry(client: TestClient, **entry_fields: Any) -> dict[str, Any]:
     body = {"entry": {"entry_type": "practice_completed", "title": "Test", **entry_fields}}
     resp = client.post("/entries", json=body)
     assert resp.status_code == 200, resp.text
-    return resp.json()
+    created: dict[str, Any] = resp.json()
+    return created
 
 
 def test_create_entry_defaults_points_from_template(client: TestClient) -> None:

@@ -30,7 +30,7 @@ def test_resume_only_from_paused() -> None:
 
 def test_retire_from_anywhere_but_retired() -> None:
     for status in ("draft", "active", "paused", "repair_in_progress", "completed"):
-        assert vow_state.can("retire", status)  # type: ignore[arg-type]
+        assert vow_state.can("retire", status)
     assert not vow_state.can("retire", "retired")
 
 

@@ -609,7 +609,10 @@ mod tests {
     /// Found on the board: FAT lists the 8.3 name `000001.log` as
     /// `000001.LOG`. The journal must still find (and append to) it.
     #[test]
-    #[cfg_attr(target_os = "linux", ignore = "needs a case-insensitive disk, like the board's FAT card")]
+    #[cfg_attr(
+        target_os = "linux",
+        ignore = "needs a case-insensitive disk, like the board's FAT card"
+    )]
     fn upper_case_names_from_fat_are_found() {
         let dir = temp("fatcase");
         let sd = Arc::new(Sd::at(&dir, None));
