@@ -876,7 +876,8 @@ fn lived_in() -> Vec<u8> {
         );
     }
     drop(app);
-    let (_, loaded) = meritledger::store::SlotStore::open(kv, u16::MAX).unwrap();
+    let (_, loaded) =
+        meritledger::store::SlotStore::open(kv, meritledger::store::MAGIC, u16::MAX).unwrap();
     loaded.unwrap().payload
 }
 
@@ -900,7 +901,7 @@ proptest! {
             payload.truncate(at.index(payload.len()));
         }
         let kv = Arc::new(MemKv::default());
-        let (mut store, _) = meritledger::store::SlotStore::open(kv.clone(), u16::MAX).unwrap();
+        let (mut store, _) = meritledger::store::SlotStore::open(kv.clone(), meritledger::store::MAGIC, u16::MAX).unwrap();
         store.commit(meritledger::state::SCHEMA, &payload).unwrap();
         let Ok(app) = App::open(kv, Arc::new(Sd::none()), Limits { pin_rounds: 2, ..Limits::board() }) else {
             return Ok(());

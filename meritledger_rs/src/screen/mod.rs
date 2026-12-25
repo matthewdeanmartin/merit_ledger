@@ -15,7 +15,7 @@
 //!
 //! Pure Rust and platform-free (after gamematcher's `screen/`), so the
 //! desktop renders exactly what the board shows: `/api/v1/display/frame.bmp`.
-pub mod canvas;
+pub use miniframework::draw::canvas;
 pub mod text;
 pub mod ui;
 

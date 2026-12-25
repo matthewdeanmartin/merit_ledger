@@ -15,7 +15,7 @@ use crate::messages::*;
 use crate::pin::{self, Guard, GuardLimits};
 use crate::sd::Sd;
 use crate::state::{self, Limits, State, SCHEMA};
-use crate::store::SlotStore;
+use crate::store::{SlotStore, MAGIC};
 use crate::transfer;
 use crate::tz::{Date, Tz};
 use crate::vows;
@@ -210,7 +210,7 @@ impl App {
         limits: Limits,
         guard: GuardLimits,
     ) -> Result<Self, Box<dyn std::error::Error>> {
-        let (store, loaded) = SlotStore::open(kv, SCHEMA)?;
+        let (store, loaded) = SlotStore::open(kv, MAGIC, SCHEMA)?;
         let (mut state, loaded_slot, fallback, bytes) = match loaded {
             None => (State::new(limits), 0, false, 0),
             Some(l) => {

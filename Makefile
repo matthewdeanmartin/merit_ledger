@@ -24,11 +24,11 @@ help:
 	  'make firmware    build only, never touches a board; TRANSPORT=http|https|http2 (default http2), GATE=1 for the gate' \
 	  'make board-check PORT=COMn   read-only: identity, and would `make update` be allowed?' \
 	  'make flash PORT=COMn         FIRST INSTALL / REPAVE: erases the whole board' \
-	  'make update PORT=COMn        app only; refuses unless the board has our partition table' \
 	  'make gate URL=http://<board> Sprint 1 load, outbound HTTPS and SD measurement' \
 	  '' \
 	  'v1 (archived Python app): cd pygameui && uv run make help' \
 	  'make legacy-test run the v1 tests'
+	@"$(MAKE)" --no-print-directory board-help
 
 test: test-rust test-web
 
@@ -85,14 +85,16 @@ board-check:
 flash:
 	$(NEED_PORT)
 	"$(ESP_PYTHON)" tools/deploy-s3.py --port "$(PORT)" --replace
-
-update:
-	$(NEED_PORT)
-	"$(ESP_PYTHON)" tools/deploy-s3.py --port "$(PORT)" --update
-
 gate:
 	@[ -n "$(URL)" ] || { echo 'Set URL=http://<board ip>' >&2; exit 2; }
 	uv run tools/gate.py --url "$(URL)" --ca $(API)/certs/household-ca.crt $(ARGS)
 
 legacy-test:
 	cd pygameui && uv run pytest -q
+
+# The same board commands as every other app: image-check, update, relayout, probe.
+MINIFRAMEWORK ?= ../microcontroller/miniframework
+BOARD_REGISTRY := meritledger_rs/boards.py
+BOARD ?= s3
+BOARD_LOCAL := meritledger_rs/.local
+include $(MINIFRAMEWORK)/tools/board.mk

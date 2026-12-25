@@ -35,6 +35,8 @@ fn main() {
 
 fn run() -> Result<(), Box<dyn std::error::Error>> {
     esp::init();
+    // boardsafe refuses to install an image without this board's marker.
+    esp::board_marker("MERITLEDGER-BOARD:s3:meritledger.local;");
     let ssid = option_env!("MERITLEDGER_WIFI_SSID")
         .ok_or("MERITLEDGER_WIFI_SSID missing at build time")?;
     let password = option_env!("MERITLEDGER_WIFI_PASSWORD")

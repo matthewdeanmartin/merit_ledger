@@ -1140,11 +1140,10 @@ dependencies = [
  "crc32fast",
  "embuild",
  "esp-idf-svc",
- "fontdue",
  "getrandom 0.2.17",
  "log",
  "miniframework",
- "pbkdf2",
+ "miniframework-build",
  "proptest",
  "sha2",
  "shoji-ui",
@@ -1161,11 +1160,19 @@ dependencies = [
  "httparse",
  "log",
  "miniz_oxide",
+ "pbkdf2",
  "rustls",
  "rustls-pemfile",
  "ryu",
  "sha2",
  "webpki-roots",
+]
+
+[[package]]
+name = "miniframework-build"
+version = "0.1.0"
+dependencies = [
+ "fontdue",
 ]
 
 [[package]]

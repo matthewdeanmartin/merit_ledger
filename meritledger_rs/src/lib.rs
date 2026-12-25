@@ -18,7 +18,7 @@ pub mod markdown;
 pub mod messages;
 pub mod notify;
 pub mod outbound;
-pub mod pin;
+pub use miniframework::pin;
 pub mod practice_docs;
 pub mod precepts;
 pub mod publish;
@@ -27,7 +27,12 @@ pub mod screen;
 pub mod sd;
 pub mod state;
 pub mod stats;
-pub mod store;
+/// The two snapshot slots, and the magic that marks them as ours. Boards
+/// hold data under it: never change it.
+pub mod store {
+    pub use miniframework::slots::{LoadError, Loaded, SlotStore};
+    pub const MAGIC: [u8; 4] = *b"MLS1";
+}
 pub mod timers;
 pub mod transfer;
 pub mod tz;

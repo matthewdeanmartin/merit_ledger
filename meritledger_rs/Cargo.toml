@@ -38,10 +38,9 @@ gate = []
 [dependencies]
 shoji-ui = { path = "../../microcontroller/thumbos/shoji-ui" }
 # miniframework lives in the sibling repo C:\github\microcontroller.
-miniframework = { path = "../../microcontroller/miniframework/crates/miniframework", default-features = false, features = ["gzip", "session", "oauth", "ops", "rate-limit"] }
+miniframework = { path = "../../microcontroller/miniframework/crates/miniframework", default-features = false, features = ["gzip", "session", "oauth", "ops", "rate-limit", "pin", "records", "draw"] }
 log = "0.4"
 sha2 = { version = "0.10", default-features = false }
-pbkdf2 = { version = "0.12", default-features = false, features = ["hmac"] }
 crc32fast = "1.4"
 getrandom = "0.2"
 
@@ -51,8 +50,7 @@ getrandom = "0.2"
 esp-idf-svc = { version = "=0.52.1", optional = true, features = ["experimental"] }
 
 [build-dependencies]
-# Rasterizes fonts/*.ttf into glyph atlases for the screen (build time only).
-fontdue = "0.9"
+miniframework-build = { path = "../../microcontroller/miniframework/crates/miniframework-build", features = ["fonts"] }
 embuild = { version = "0.33", optional = true, features = ["espidf"] }
 
 [profile.release]
