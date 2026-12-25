@@ -131,6 +131,21 @@ fn sign_in(app: &App, person: u32, pin: &str) -> Res {
 }
 
 #[test]
+fn shoji_public_library() {
+    let app = app();
+    for query in ["", "?set=0", "?set=0&item=0", "?page=practices"] {
+        let response = call(&app, "GET", &format!("/api/v1/shoji{query}"), None, "");
+        assert_eq!(response.status, 200);
+        assert_eq!(response.json("schema"), "shoji.ui/1");
+        assert_eq!(response.json("account"), "");
+        assert!(!response.body.contains("submit"));
+    }
+    assert_eq!(
+        call(&app, "GET", "/api/v1/shoji?set=99999", None, "").status,
+        400
+    );
+}
+#[test]
 fn status_before_and_after_setup() {
     let app = app();
     let r = call(&app, "GET", "/api/v1/status", None, "");

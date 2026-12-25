@@ -37,6 +37,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     config.app_paths = &["/cal", "/auth"];
     config.about = miniframework::about::AboutConfig {
         title: "Merit Ledger",
+        links: shoji_ui::LINKS,
         description: "Household Buddhist practice ledger (desktop development server)",
         ..Default::default()
     };

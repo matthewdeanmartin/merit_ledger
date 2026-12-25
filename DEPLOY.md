@@ -98,6 +98,14 @@ look at placement first.
 
 ## Deployments
 
+### December 20, 2026 · Shoji reader and internal RAM
+
+The Waveshare S3 on COM12 matched `28:84:85:b1:70:e4`, 16 MiB flash and the installed layout. Both updates used the guarded app-only path. The final image was 3,034,784 bytes at 0x10000. SHA-256 was `bee6d59607dce59682fc43e0020f8ea0dadead05fb941bc2d76dfa930d29d150`. The board still reported setup complete, synchronized time and a nonblank AXS5106L ID. Physical touch interaction was not tested.
+
+The original internal heap check failed at 10,487 bytes. A 1 KiB threshold left 25,143 bytes after loading the library. Preferring external RAM for general allocations left 95,359 bytes free after reading, with a largest block of 31,744 bytes and no failed allocations. The remaining warning was Wi-Fi signal at −80 to −83 dBm.
+
+The Windows client followed the live catalogue and navigation links. The web entry point, four public precept sets, a reading and public practices all responded over verified HTTPS. No live writes to the ledger. The separate [reader handoff](sprints/shoji.md) describes the privacy test.
+
 ### 2026-10-19: Sprints 13–14 (touch menu, hardening)
 
 - The owner attached the board and said to go ahead. COM5, MAC `28:84:85:b1:70:e4`, 16 MB, and

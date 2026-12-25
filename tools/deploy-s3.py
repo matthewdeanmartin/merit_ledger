@@ -31,7 +31,7 @@ EXPECTED_MAC = "28:84:85:b1:70:e4"
 
 
 def load_manifest() -> list[dict]:
-    manifest = json.loads((EMBUILD / "deployment-images.json").read_text())
+    manifest = json.loads((EMBUILD / "deployment-images.json").read_text(encoding="utf-8"))
     if manifest["chip"] != "esp32s3" or manifest["flash_bytes"] != 0x1000000:
         raise SystemExit("Refusing: manifest is not for a 16 MB ESP32-S3")
     images = manifest["images"]
@@ -46,7 +46,7 @@ def load_manifest() -> list[dict]:
 
 
 def identify(base: list[str], expected_mac: str) -> None:
-    result = subprocess.run(base + ["flash_id"], check=True, capture_output=True, text=True)
+    result = subprocess.run(base + ["flash_id"], check=True, capture_output=True, encoding="utf-8")
     print(result.stdout, end="")
     # Newer esptool prints an extended "MAC:" line before "BASE MAC:".
     found = re.search(r"^BASE MAC:\s*([0-9a-f:]+)", result.stdout, re.M | re.I) or re.search(

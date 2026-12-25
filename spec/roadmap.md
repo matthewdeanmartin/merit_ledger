@@ -42,6 +42,8 @@ files: [../sprints/](../sprints/README.md).
 
 ### Parallel tracks
 
+The [board-served Shoji reader](../sprints/shoji.md) shipped on December 20, 2026. It adds a read-only client for the existing public practice and precept data.
+
 Three people can work at once without stepping on each other:
 
 - **Board track:** 1 → 13 (display and touch drivers can start right after 1, against a stub deck).

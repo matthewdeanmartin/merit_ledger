@@ -36,6 +36,7 @@ http2 = ["https", "miniframework/http2"]
 gate = []
 
 [dependencies]
+shoji-ui = { path = "../../microcontroller/thumbos/shoji-ui" }
 # miniframework lives in the sibling repo C:\github\microcontroller.
 miniframework = { path = "../../microcontroller/miniframework/crates/miniframework", default-features = false, features = ["gzip", "session", "oauth", "ops", "rate-limit"] }
 log = "0.4"

@@ -183,7 +183,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         description: "Household Buddhist practice ledger",
         board: "Waveshare ESP32-S3-Touch-LCD-1.47",
         hardware: &["screen:320x172", "touch", "sd-slot", "button:boot"],
-        links: &[],
+        links: shoji_ui::LINKS,
     };
     config.build = app.build;
     app.dev_origins = config.origins.clone();

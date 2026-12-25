@@ -172,6 +172,22 @@ fn a_practice_anyone_can_follow_and_its_builder_can_log() {
         call(&app, "GET", "/api/v1/practices/2", None, "").status,
         404
     );
+    // A public screen must not reveal private practices, even to a browser
+    // with an existing owner or admin cookie.
+    for user in [None, Some(dad.as_str()), Some(kid.as_str())] {
+        let visible = ok(
+            call(&app, "GET", "/api/v1/shoji?page=practices", user, ""),
+            200,
+        );
+        assert!(visible.contains("practices&id=1"));
+        assert!(!visible.contains("practices&id=2"));
+        let hidden = ok(
+            call(&app, "GET", "/api/v1/shoji?page=practices&id=2", user, ""),
+            200,
+        );
+        assert!(hidden.contains("Unavailable"));
+        assert!(!hidden.contains("Morning gongyo"));
+    }
     let list = ok(call(&app, "GET", "/api/v1/practices", None, ""), 200);
     assert_eq!(list.matches(r#""id":"#).count(), 1, "{list}");
     ok(
