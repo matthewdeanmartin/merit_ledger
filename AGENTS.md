@@ -20,6 +20,7 @@ make run         # API on :8089
 make web-dev     # UI dev server on :4200
 make run-bundle  # UI + API on :8089
 make firmware    # S3 image; compile only
+make update PORT=COM5 / make undo PORT=COM5   # only when the owner asked; see DEPLOY.md
 make legacy-test # v1 tests (uses uv)
 ```
 
@@ -38,6 +39,7 @@ Python, in `pygameui/` and tool scripts only, always runs through `uv run`.
 
 ## Conventions
 
+- `src/api.rs` routes requests; `src/api/` has one file per topic. Put a new route in its topic's file.
 - Match gamematcher's style: module doc comments that explain *why*, plain `std` Rust, and
   `message!` structs in `messages.rs`.
 - The UI is standalone Angular components with signals, zoneless, and no UI library. Pure logic goes

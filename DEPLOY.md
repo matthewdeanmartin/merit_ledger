@@ -53,11 +53,15 @@ Compiling never opens a serial port.
 
 ```sh
 make board-check PORT=COM5  # read-only: identity, and would `update` be allowed?
-make update PORT=COM5       # the normal case: app only, keeps everyone's data
+make image-check            # is it the right image, and from which commits?
+make update PORT=COM5       # the normal case: app only, keeps everyone's data; saves the old app first
+make undo PORT=COM5         # put the old app back
+make probe ADDRESS=<ip>     # strict check of the live board
 make flash PORT=COM5        # FIRST INSTALL / REPAVE ONLY: erases the whole board
 ```
 
-Every mode first checks the chip, the 16 MB flash and the MAC (`tools/deploy-s3.py`).
+[The board guide](../microcontroller/miniframework/docs/BOARDS.md) explains the commands every app
+shares. Each first checks the chip and the MAC.
 `update` refuses unless the board already has Merit Ledger's partition table, so the `mlstate`
 partition (people, sessions, and later the ledger) survives.
 
