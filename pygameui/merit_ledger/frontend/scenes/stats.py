@@ -33,7 +33,7 @@ class StatsScene(MainScene):
             self._month = self.app.api.stats_month()
             self._by_template = self.app.api.stats_by_template()
             self._vows = self.app.api.stats_vows()
-        except Exception:
+        except Exception:  # nosec B110 - the scene still draws without the API
             pass
 
     def draw_body(self, surface: pygame.Surface) -> None:

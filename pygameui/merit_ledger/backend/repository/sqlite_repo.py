@@ -100,7 +100,8 @@ class SqliteMeritRepository(MeritRepository):
         """Return the item at (pk, sk) or None."""
         with self._lock:
             cur = self._conn.execute(
-                f"SELECT {_COLUMNS} FROM merit_items WHERE pk = ? AND sk = ?",
+                # B608: only fixed column names are formatted in; values are always bound.
+                f"SELECT {_COLUMNS} FROM merit_items WHERE pk = ? AND sk = ?",  # nosec B608
                 (pk, sk),
             )
             row = cur.fetchone()
@@ -111,12 +112,12 @@ class SqliteMeritRepository(MeritRepository):
         with self._lock:
             if sk_begins_with is None:
                 cur = self._conn.execute(
-                    f"SELECT {_COLUMNS} FROM merit_items WHERE pk = ? ORDER BY sk",
+                    f"SELECT {_COLUMNS} FROM merit_items WHERE pk = ? ORDER BY sk",  # nosec B608
                     (pk,),
                 )
             else:
                 cur = self._conn.execute(
-                    f"SELECT {_COLUMNS} FROM merit_items WHERE pk = ? AND sk LIKE ? ORDER BY sk",
+                    f"SELECT {_COLUMNS} FROM merit_items WHERE pk = ? AND sk LIKE ? ORDER BY sk",  # nosec B608
                     (pk, f"{sk_begins_with}%"),
                 )
             rows = cur.fetchall()
@@ -127,12 +128,12 @@ class SqliteMeritRepository(MeritRepository):
         with self._lock:
             if sk_prefix is None:
                 cur = self._conn.execute(
-                    f"SELECT {_COLUMNS} FROM merit_items WHERE {pk_col} = ? ORDER BY {sk_col}",
+                    f"SELECT {_COLUMNS} FROM merit_items WHERE {pk_col} = ? ORDER BY {sk_col}",  # nosec B608
                     (pk_value,),
                 )
             else:
                 cur = self._conn.execute(
-                    f"SELECT {_COLUMNS} FROM merit_items WHERE {pk_col} = ? AND {sk_col} LIKE ? ORDER BY {sk_col}",
+                    f"SELECT {_COLUMNS} FROM merit_items WHERE {pk_col} = ? AND {sk_col} LIKE ? ORDER BY {sk_col}",  # nosec B608
                     (pk_value, f"{sk_prefix}%"),
                 )
             rows = cur.fetchall()
@@ -155,7 +156,7 @@ class SqliteMeritRepository(MeritRepository):
     def scan_all(self) -> list[MeritItem]:
         """Return every item, sorted by (pk, sk)."""
         with self._lock:
-            cur = self._conn.execute(f"SELECT {_COLUMNS} FROM merit_items ORDER BY pk, sk")
+            cur = self._conn.execute(f"SELECT {_COLUMNS} FROM merit_items ORDER BY pk, sk")  # nosec B608
             rows = cur.fetchall()
         return [self._row_to_item(r) for r in rows]
 

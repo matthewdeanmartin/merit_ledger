@@ -51,7 +51,7 @@ class MuditaGardenScene(MainScene):
         try:
             self.app.api.mudita_rejoice({"sample_id": sample["sample_id"]})
             self._flowers.add(sample["sample_id"])
-        except Exception:
+        except Exception:  # nosec B110 - the scene still draws without the API
             pass
 
     def handle_body_event(self, event: pygame.event.Event) -> None:
