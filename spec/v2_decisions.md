@@ -10,12 +10,12 @@ the work [../sprints/](../sprints/README.md).
 ## Shape
 
 - **The website runs on the board.** It's a household homelab app, like
-  `../microcontroller/gamematcher`, built on `../microcontroller/miniframework` (a Rust API plus
+  `../microcontroller/apps/gamematcher`, built on `../microcontroller/miniframework` (a Rust API plus
   an Angular UI using `miniframework-ng`). Laptops and desktops are not always on, so the board is
   the hub. "Works better than you'd think" on S3, C6 and P4 boards; S2 is too small.
 - **Target board: Waveshare ESP32-S3-Touch-LCD-1.47.** It has a 172×320 touchscreen, 8 MiB of
   octal PSRAM, 16 MiB of flash and an SD slot. See
-  `../microcontroller/BOARD_SKILL_ESP32_S3_TOUCH_LCD_1_47.md`. The larger 2-inch board is not the target.
+  `../microcontroller/boards/BOARD_SKILL_ESP32_S3_TOUCH_LCD_1_47.md`. The larger 2-inch board is not the target.
 - **Repo layout:**
   - `meritledger_rs/` holds the API, storage and firmware.
   - `meritledger_ui/` holds the Angular UI.

@@ -8,9 +8,9 @@ observance, notifications, and a Dharma message. Its touch menu offers **call to
 **record practice → for whom → what**.
 
 ## Read first
-- `../microcontroller/BOARD_SKILL_ESP32_S3_TOUCH_LCD_1_47.md` § Pin reference (note the touch INT and RST
+- `../microcontroller/boards/BOARD_SKILL_ESP32_S3_TOUCH_LCD_1_47.md` § Pin reference (note the touch INT and RST
   pin conflict)
-- `../microcontroller/gamematcher/spec/07-display.md` and `api/src/screen/` (cards, strip drawing,
+- `../microcontroller/apps/gamematcher/spec/07-display.md` and `api/src/screen/` (cards, strip drawing,
   fonts, the frame.bmp endpoint)
 - Waveshare's factory demo or the CircuitPython port for the JD9853 init sequence and the AXS5106L touch protocol
 

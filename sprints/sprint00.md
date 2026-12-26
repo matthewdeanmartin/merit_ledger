@@ -9,7 +9,7 @@ rest can be handed off.
 
 ## Read first
 - `../microcontroller/miniframework/README.md`, `docs/RECIPES.md` ("Start a new app", "Run on an S3")
-- `../microcontroller/gamematcher/README.md`, `Makefile`, `api/` (the reference app)
+- `../microcontroller/apps/gamematcher/README.md`, `Makefile`, `api/` (the reference app)
 
 ## Deliverables
 - [x] v1 moved to `pygameui/`, including its spec, sprints, tooling and changelog, with an archive banner in

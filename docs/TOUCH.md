@@ -16,7 +16,7 @@ ESP-IDF driver for a JD9853 panel with the same chip.
 |---|---|
 | I2C address 0x63, SDA 42, SCL 41, 400 kHz | The chip ACKs there. |
 | **Register reads need a write, a STOP, then a read.** A combined write-read (repeated start) returns all zeros. | With write-read, the ID read `00 00 00`. With write, STOP, read, it reads `510601` (AXS5106, revision 01), firmware 256. The reference driver does the same. |
-| **INT is GPIO 48, reset is GPIO 47.** The factory boot log has it the other way round; CircuitPython has it right. | With INT read on 47, nothing ever happened. On 48, touches arrived. Recorded in `microcontroller/BOARD_SKILL_ESP32_S3_TOUCH_LCD_1_47.md`. |
+| **INT is GPIO 48, reset is GPIO 47.** The factory boot log has it the other way round; CircuitPython has it right. | With INT read on 47, nothing ever happened. On 48, touches arrived. Recorded in `microcontroller/boards/BOARD_SKILL_ESP32_S3_TOUCH_LCD_1_47.md`. |
 | **While a finger is held, INT pulses; it doesn't stay low.** | The build that treated "INT high" as "lifted" turned a held finger into a stream of taps, and the cards cycled fast. |
 | Register 0x01 holds a 6-byte frame: gesture, count, XH, XL, YH, YL. X is `(XH & 0x0F) << 8 \| XL`, and Y likewise. | From the reference driver; the first frames will confirm it (see below). |
 | Touch is **not** what broke Wi-Fi that evening. | A build with touch fully disabled joined once, then failed for more than 4 minutes, the same as every touch build. The board was at the edge of the router's range (-79 to -86 dBm when it joined). |

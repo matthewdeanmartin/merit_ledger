@@ -39,7 +39,7 @@ cold, with no conversation history. The order and dependencies are in
   which keep the data. Read board state over HTTP (`/api/v1/sys`, `/api/v1/log`) rather than with
   long serial captures.
 - **External services:** don't post to Mastodon, send email, or file upstream issues as a test
-  against real accounts. Use the mock Mastodon server (`../microcontroller/gamematcher/tools/mock_mastodon.py`)
+  against real accounts. Use the mock Mastodon server (`../microcontroller/apps/gamematcher/tools/mock_mastodon.py`)
   and a mail sink. Live tests happen with the owner watching.
 - **Framework changes:** if a sprint needs something in `../microcontroller/miniframework`, make
   the change there in a separate, self-contained patch with its own tests, and say so in the handoff.

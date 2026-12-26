@@ -8,7 +8,7 @@ owner, the kids and guests, PIN sign-in, and sessions that survive reboots.
 
 ## Read first
 - `../spec/domain.md` § People, § Storage map
-- `../microcontroller/gamematcher/spec/02-accounts-auth.md`, `05-storage-limits.md`
+- `../microcontroller/apps/gamematcher/spec/02-accounts-auth.md`, `05-storage-limits.md`
 - `../microcontroller/miniframework/crates/miniframework/src/session.rs`
 
 ## Already decided

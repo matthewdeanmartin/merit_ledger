@@ -26,7 +26,7 @@ ESP_PYTHON = os.environ.get(
     "MERITLEDGER_ESP_PYTHON",
     "C:/Espressif/python_env/idf5.5_py3.11_env/Scripts/python.exe" if os.name == "nt" else sys.executable,
 )
-# The unit in ../microcontroller/BOARD_SKILL_ESP32_S3_TOUCH_LCD_1_47.md.
+# The unit in ../microcontroller/boards/BOARD_SKILL_ESP32_S3_TOUCH_LCD_1_47.md.
 EXPECTED_MAC = "28:84:85:b1:70:e4"
 
 

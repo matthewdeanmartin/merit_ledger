@@ -6,7 +6,7 @@
 - One USB-C port, which enumerates as `303A:1001` (COM5)
 
 Board notes, pins and the factory backup are in
-`../microcontroller/BOARD_SKILL_ESP32_S3_TOUCH_LCD_1_47.md`. Measured limits are in
+`../microcontroller/boards/BOARD_SKILL_ESP32_S3_TOUCH_LCD_1_47.md`. Measured limits are in
 [spec/measurements/s3-gate.md](spec/measurements/s3-gate.md).
 
 **Status:** the board was repaved on 2026-10-18 (the Waveshare factory demo is gone; a backup exists).

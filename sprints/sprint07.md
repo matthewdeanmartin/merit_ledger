@@ -12,7 +12,7 @@ feeds and feast-day notices.
 - `../spec/v2_decisions.md` § Calendars
 - Jean Meeus, *Astronomical Algorithms*, ch. 49 (phases of the moon) and ch. 25/27 (solar longitude,
   equinoxes)
-- `../microcontroller/gamematcher/api/src/ics.rs` (RFC 5545 by hand, already tested)
+- `../microcontroller/apps/gamematcher/api/src/ics.rs` (RFC 5545 by hand, already tested)
 
 ## Already decided
 - These are "meritledger lunar calendars". **We don't track any official body's rulings.** Our

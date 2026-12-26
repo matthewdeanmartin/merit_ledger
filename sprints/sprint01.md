@@ -8,9 +8,9 @@ HTTPS, HTTP/2 and outbound HTTPS under load, and prove the SD card works, so lat
 rely on the board.
 
 ## Read first
-- `../microcontroller/BOARD_SKILL_ESP32_S3_TOUCH_LCD_1_47.md`: identity, pins, the **factory backup**
+- `../microcontroller/boards/BOARD_SKILL_ESP32_S3_TOUCH_LCD_1_47.md`: identity, pins, the **factory backup**
   and recovery.
-- `../microcontroller/gamematcher/DEPLOY.md`, `tools/deploy-c6.py`, `tools/gate.py` and
+- `../microcontroller/apps/gamematcher/DEPLOY.md`, `tools/deploy-c6.py`, `tools/gate.py` and
   `spec/measurements/c6-gate.md`. These were copied for this sprint.
 - `../DEPLOY.md` (this repo)
 

@@ -5,7 +5,7 @@ This is the shared vocabulary for v2. Each sprint turns its part into `message!`
 point, not a schema. The sprint that builds an entity owns its final shape, and records any change
 here in the same change.
 
-Patterns to copy from gamematcher (`../microcontroller/gamematcher/spec/03-domain.md`,
+Patterns to copy from gamematcher (`../microcontroller/apps/gamematcher/spec/03-domain.md`,
 `05-storage-limits.md`): fixed-capacity collections that answer **409 `full`** instead of silently
 evicting, stable numeric ids, `rev` counters for stale-write checks, and times as UTC seconds with
 calendar dates computed in the household zone.

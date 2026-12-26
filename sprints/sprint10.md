@@ -9,7 +9,7 @@ and by email to people outside it.
 
 ## Read first
 - `../spec/domain.md` § Calendar (Event), § Notifications
-- `../microcontroller/gamematcher/api/src/notify.rs`, `outbound.rs`, `mail.rs`, `announce.rs`, and
+- `../microcontroller/apps/gamematcher/api/src/notify.rs`, `outbound.rs`, `mail.rs`, `announce.rs`, and
   `spec/08-mastodon.md`. Port the outbox, Brevo mail, the household bot and coalescing.
 
 ## Already decided
